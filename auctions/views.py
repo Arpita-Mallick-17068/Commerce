@@ -73,7 +73,8 @@ def create_listings(request):
             title=title,
             description=description,
             price=price,
-            image_url=image_url
+            image_url=image_url,
+            
         )   
         new_list.save()
         return redirect ("index")
@@ -81,6 +82,11 @@ def create_listings(request):
     else:
         return render (request, "auctions/create_listings.html")
 
+def index(request):
+    active_listing= Listings.objects.all()
+    return render(request, "auctions/index.html",{
+         "listings": active_listing
+    })
 
 
 
