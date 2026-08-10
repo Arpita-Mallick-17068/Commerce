@@ -1,6 +1,19 @@
 {% extends "auctions/layout.html" %}
 
 {% load static %}
+<style>
+    .listings-container{
+        display: flex;
+        gap: 20px;
+        align-items: flex-start;
+    }
+    .listing-card {
+        display: flex;
+        flex-direction: row;
+        gap: 20px;          
+        align-items: flex-start;
+}
+</style>
 
 {% block body %}
     <div class="listings-container">
@@ -9,10 +22,12 @@
                 {% if listing.image_url %}
                     <img src="{{ listing.image_url }}" alt="{{ listing.title }}" width="200">
                 {% endif %}
+                <div class="listing-details">
                 <h3>{{ listing.title }}</h3>
                 <p>{{ listing.description }}</p>
                 <p><strong>Price:</strong> ${{ listing.price }}</p>
                 <p><small>Created by: {{ listing.username }}</small></p>
+                </div>-
             </div>
         {% empty %}
             <p>No active listings available right now.</p>
