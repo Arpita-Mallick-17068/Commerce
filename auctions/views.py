@@ -1,8 +1,9 @@
 from django.contrib.auth import authenticate, login, logout
 from django.db import IntegrityError
 from django.http import HttpResponse, HttpResponseRedirect
-from django.shortcuts import render,redirect
+from django.shortcuts import render,redirect, get_object_or_404
 from django.urls import reverse
+from django.contrib.auth.decorators import login_required
 
 
 from .models import User, Listings
@@ -88,6 +89,20 @@ def index(request):
          "listings": active_listing
     })
 
+@login_required
+def toggle_watchlist(request,listing_id):
+    listings=get_object_or_404(Listings,pk=listing_id)
+    if request.user in listings.watchlist.all():
+        listings.watchlist.remove(request.user)
+    else:
+        listings.watchlist.add(request.user)
+    return redirect ("index")
 
-
+@login_required
+def watchlist(request):
+    user_listings=request.user.watchlist_listings.all()
+    return render(request, "auctions/watchlist.html", {
+        "listings": user_listings
+    })
+    
 # Create your views here.

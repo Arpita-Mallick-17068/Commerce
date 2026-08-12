@@ -8,4 +8,6 @@ urlpatterns = [
     path("logout", views.logout_view, name="logout"),
     path("register", views.register, name="register"),
     path("create", views.create_listings, name="create_listings"),
+    path ("watchlist",views.watchlist,name="watchlist"),
+    path ("watchlist/<int:listing_id>/toggle",views.toggle_watchlist,name="toggle_watchlist"),
 ]

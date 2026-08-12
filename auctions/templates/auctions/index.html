@@ -22,16 +22,29 @@
                 {% if listing.image_url %}
                     <img src="{{ listing.image_url }}" alt="{{ listing.title }}" width="200">
                 {% endif %}
+                
                 <div class="listing-details">
-                <h3>{{ listing.title }}</h3>
-                <p>{{ listing.description }}</p>
-                <p><strong>Price:</strong> ${{ listing.price }}</p>
-                <p><small>Created by: {{ listing.username }}</small></p>
-                </div>-
+                    <h3>{{ listing.title }}</h3>
+                    <p>{{ listing.description }}</p>
+                    <p><strong>Price:</strong> ${{ listing.price }}</p>
+                    <p><small>Created by: {{ listing.owner.username }}</small></p>
+                    
+                    {% if user.is_authenticated %}
+                        <form action="{% url 'toggle_watchlist' listing.id %}" method="POST">
+                            {% csrf_token %}
+                            {% if user in listing.watchlist.all %}
+                                <button type="submit">Remove from Watchlist</button>
+                            {% else %}
+                                <button type="submit">Add to Watchlist</button>
+                            {% endif %}
+                        </form>
+                    {% endif %}
+                </div>
             </div>
         {% empty %}
             <p>No active listings available right now.</p>
         {% endfor %}
     </div>
+    
 {% endblock %}
 

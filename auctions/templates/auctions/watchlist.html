@@ -1,0 +1,20 @@
+{% extends "auctions/layout.html" %}
+{% block body %}
+    <div class="listings-container">
+        {% for listing in listings %}
+            <div class="listing-card">
+                {% if listing.image_url %}
+                    <img src="{{ listing.image_url }}" alt="{{ listing.title }}" width="200">
+                {% endif %}
+                <div class="listing-details">
+                <h3>{{ listing.title }}</h3>
+                <p>{{ listing.description }}</p>
+                <p><strong>Price:</strong> ${{ listing.price }}</p>
+                <a href="{ %url 'toggle_watchlist' listings.id%}">Remove</a>
+                </div>-
+            </div>
+        {% empty %}
+            <p>Your Watchlist is currently empty.</p>
+        {% endfor %}
+    </div>
+{% endblock %}
