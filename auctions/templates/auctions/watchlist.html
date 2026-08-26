@@ -10,7 +10,7 @@
                 <h3>{{ listing.title }}</h3>
                 <p>{{ listing.description }}</p>
                 <p><strong>Price:</strong> ${{ listing.price }}</p>
-                <a href="{ %url 'toggle_watchlist' listings.id%}">Remove</a>
+                <a href="{% url 'toggle_watchlist' listing.id %}">Remove</a>
                 </div>-
             </div>
         {% empty %}

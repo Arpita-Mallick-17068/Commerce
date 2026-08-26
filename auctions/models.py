@@ -12,4 +12,11 @@ class Listings(models.Model):
    watchlist = models.ManyToManyField(User, blank=True, related_name="watchlist_listings")
 def __str__(self):
         return f"{self.title}"
+
+class Bids(models.Model):
+    amount= models.DecimalField(max_digits=10,decimal_places=2)
+    listing=models.ForeignKey(Listings,related_name="bids",on_delete=models.CASCADE)
+    user=models.ForeignKey(User,related_name="bids",on_delete=models.CASCADE)
+    def __str__(self):
+       return f"{self.user} bids {self.amount} in {self.listing} item"
 # Create your models here.
