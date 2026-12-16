@@ -4,13 +4,10 @@ from django.http import HttpResponse, HttpResponseRedirect
 from django.shortcuts import render,redirect, get_object_or_404
 from django.urls import reverse
 from django.contrib.auth.decorators import login_required
+from django.views.decorators.http import require_POST
 
 
 from .models import User, Listings
-
-
-def index(request):
-    return render(request, "auctions/index.html")
 
 
 def login_view(request):
@@ -63,7 +60,7 @@ def register(request):
         return HttpResponseRedirect(reverse("index"))
     else:
         return render(request, "auctions/register.html")
-
+@login_required
 def create_listings(request):
     if request.method=="POST":
         title=request.POST["title"]
@@ -75,7 +72,7 @@ def create_listings(request):
             description=description,
             price=price,
             image_url=image_url,
-            
+            owner= request.user
         )   
         new_list.save()
         return redirect ("index")
@@ -90,6 +87,7 @@ def index(request):
     })
 
 @login_required
+@require_POST
 def toggle_watchlist(request,listing_id):
     listings=get_object_or_404(Listings,pk=listing_id)
     if request.user in listings.watchlist.all():
