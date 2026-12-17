@@ -86,6 +86,22 @@ def index(request):
          "listings": active_listing
     })
 
+def listing(request, listing_id):
+    listing = get_object_or_404(Listings, pk=listing_id)
+
+    if request.user.is_authenticated:
+        if request.user in listing.watchlist.all():
+            is_in_watchlist = True
+        else:
+            is_in_watchlist = False
+    else:
+        is_in_watchlist = False
+
+    return render(request, "auctions/listing.html", {
+        "listing": listing,
+        "is_in_watchlist": is_in_watchlist
+    })
+
 @login_required
 @require_POST
 def toggle_watchlist(request,listing_id):
