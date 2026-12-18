@@ -5,9 +5,9 @@ from django.shortcuts import render,redirect, get_object_or_404
 from django.urls import reverse
 from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
+from decimal import Decimal
 
-
-from .models import User, Listings
+from .models import User, Listings,Bids
 
 
 def login_view(request):
@@ -101,6 +101,38 @@ def listing(request, listing_id):
         "listing": listing,
         "is_in_watchlist": is_in_watchlist
     })
+
+@login_required
+@require_POST
+def bidding(request, listing_id):
+    listing = get_object_or_404(Listings, pk=listing_id)
+    bids = listing.bids.all().order_by("-amount")
+    if bids.exists():
+        highest_bid = bids.first().amount
+    else:
+        highest_bid = listing.price
+    try:
+        amount = Decimal(request.POST["amount"])
+    except (InvalidOperation, TypeError):
+        messages.error(request, "Please enter a valid bid.")
+        return redirect("listing", listing_id=listing.id)
+    if amount <= 0:
+        messages.error(request, "Bid must be greater than zero.")
+    elif amount > highest_bid:
+        new_bid = Bids(
+            amount=amount,
+            listing=listing,
+            user=request.user
+        )
+        new_bid.save()
+        messages.success(request, "Your bid was placed successfully!")
+    else:
+        messages.error(
+            request,
+            f"Your bid must be higher than {highest_bid}."
+        )
+    return redirect("listing", listing_id=listing.id)
+    
 
 @login_required
 @require_POST
