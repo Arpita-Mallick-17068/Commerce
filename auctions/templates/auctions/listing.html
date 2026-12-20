@@ -26,5 +26,16 @@
                 </button>
             </form>
         {% endif %}
+        <p>Current Highest Bid: ₹{{ highest_bid }}</p>
+        {% if user.is_authenticated %}
+            <form action="{% url 'bidding' listing.id %}" method="POST">
+            {% csrf_token %}
+            <input type="number" name="amount" placeholder="Enter a bid amount" step="0.01">
+            <button type="submit">Place Bid</button>
+            </form>
+
+        {% else %}
+        <p>Please <a href="{% url 'login' %}">log in</a> to place a bid.</p>
+        {% endif %}
     </div>
 {% endblock %}

@@ -5,7 +5,8 @@ from django.shortcuts import render,redirect, get_object_or_404
 from django.urls import reverse
 from django.contrib.auth.decorators import login_required
 from django.views.decorators.http import require_POST
-from decimal import Decimal
+from decimal import Decimal, InvalidOperation
+from django.contrib import messages
 
 from .models import User, Listings,Bids
 
@@ -97,9 +98,17 @@ def listing(request, listing_id):
     else:
         is_in_watchlist = False
 
+    bids = listing.bids.all().order_by("-amount")
+    if bids.exists():
+        highest_bid = bids.first().amount
+    else:
+        highest_bid = listing.price
+
     return render(request, "auctions/listing.html", {
         "listing": listing,
-        "is_in_watchlist": is_in_watchlist
+        "is_in_watchlist": is_in_watchlist,
+        "highest_bid": highest_bid
+
     })
 
 @login_required
