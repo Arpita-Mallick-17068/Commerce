@@ -141,6 +141,19 @@ def bidding(request, listing_id):
             f"Your bid must be higher than {highest_bid}."
         )
     return redirect("listing", listing_id=listing.id)
+
+@login_required
+@require_POST
+def close_auction(request, listing_id):
+    listing = get_object_or_404(Listings, pk=listing_id)
+
+    if request.user != listing.owner:
+        return HttpResponseForbidden()
+
+    listing.is_active = False
+    listing.save()
+
+    return redirect("listing", listing_id=listing.id)
     
 
 @login_required
