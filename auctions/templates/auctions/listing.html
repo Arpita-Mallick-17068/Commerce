@@ -44,5 +44,12 @@
         {% elif not listing.is_active %}
             <p>The auction is closed.</p>
         {% endif %}
+        {% if not listing.is_active %}
+            {% if winner %}
+               <p>Winner: {{ winner.username }}</p>
+            {% else %}
+               <p>No bids placed. No winner.</p>
+        {% endif %}
+{% endif %}
     </div>
 {% endblock %}

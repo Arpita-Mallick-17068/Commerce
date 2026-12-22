@@ -101,33 +101,43 @@ def listing(request, listing_id):
     bids = listing.bids.all().order_by("-amount")
     if bids.exists():
         highest_bid = bids.first().amount
+        winner = bids.first().user
     else:
         highest_bid = listing.price
+        winner = None
 
     return render(request, "auctions/listing.html", {
         "listing": listing,
         "is_in_watchlist": is_in_watchlist,
-        "highest_bid": highest_bid
-
+        "highest_bid": highest_bid,
+        "winner": winner
     })
 
 @login_required
 @require_POST
 def bidding(request, listing_id):
     listing = get_object_or_404(Listings, pk=listing_id)
-    bids = listing.bids.all().order_by("-amount")
-    if bids.exists():
-        highest_bid = bids.first().amount
-    else:
-        highest_bid = listing.price
-    try:
-        amount = Decimal(request.POST["amount"])
-    except (InvalidOperation, TypeError):
-        messages.error(request, "Please enter a valid bid.")
-        return redirect("listing", listing_id=listing.id)
+    if not listing.is_active:
+            messages.error(request, "This auction is closed.")
+            return redirect("listing", listing_id=listing.id)
+    if listing.is_active:
+        bids = listing.bids.all().order_by("-amount")
+        if bids.exists():
+            highest_bid = bids.first().amount
+        else:
+            highest_bid = listing.price
+        try:
+            amount = Decimal(request.POST["amount"])
+        except (InvalidOperation, KeyError, TypeError):
+            messages.error(request, "Please enter a valid bid.")
+            return redirect("listing", listing_id=listing.id)
     if amount <= 0:
         messages.error(request, "Bid must be greater than zero.")
-    elif amount > highest_bid:
+    elif bids.exists() and amount <= highest_bid:
+        messages.error(request, "Your bid must be higher than the current highest bid.")
+    elif not bids.exists() and amount < listing.price:
+        messages.error(request, "Your bid must be at least the starting price.")
+    else:
         new_bid = Bids(
             amount=amount,
             listing=listing,
@@ -135,11 +145,6 @@ def bidding(request, listing_id):
         )
         new_bid.save()
         messages.success(request, "Your bid was placed successfully!")
-    else:
-        messages.error(
-            request,
-            f"Your bid must be higher than {highest_bid}."
-        )
     return redirect("listing", listing_id=listing.id)
 
 @login_required
