@@ -3,7 +3,363 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>{% block title %}Auctions{% endblock %}</title>
+        <style>
+            /* Made with love by Arghyadeep Mallik*/
+            /* css for layout . html page*/
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                padding: 0;
+                font-family: Arial, sans-serif;
+                background-color: #FAF7FC;
+                color: #30243D;
+            }
+
+            h1 {
+                margin: 0;
+                padding: 25px 40px;
+                background-color: #542477;
+                color: white;
+                font-size: 28px;
+            }
+
+            .nav {
+                display: flex;
+                align-items: center;
+                gap: 25px;
+                list-style: none;
+                margin: 0;
+                padding: 18px 40px;
+                background-color: white;
+                border-bottom: 1px solid #E9DFF0;
+            }
+
+            .nav-link {
+                text-decoration: none;
+                color: #70409A;
+                font-weight: 600;
+                transition: color 0.2s ease;
+            }
+
+            .nav-link:hover {
+                color:#542477;
+            }
+
+            hr {
+                display: none;
+            }
+
+            body > div {
+                padding: 15px 40px 0;
+            }
+
+            /* css for index . html page ...made with love*/
+            .listings-container {
+                display: flex;
+                flex-direction: column;
+                gap: 20px;
+                align-items: flex-start;
+            }
+            .listing-card {
+                display: flex;
+                flex-direction: row;
+                gap: 20px;
+                align-items: flex-start;
+                background-color: white;
+                padding: 20px;
+                border: 1px solid #E9DFF0;
+                border-radius: 10px;
+                width: 100%;
+            }
+            .listing-card img {
+                width: 200px;
+                height: 200px;
+                object-fit: contain;
+                border-radius: 8px;
+                background-color: #FAF7FC;
+            }
+            .listing-details h3 {
+                color: #542477;
+            }
+            .listing-details a {
+                color: #70409A;
+                text-decoration: none;
+            }
+            .listing-details a:hover {
+                color: #542477;
+            }
+            .listing-details p {
+                color: #30243D;
+            }
+            .listing-card button {
+                background-color: #542477;
+                color: white;
+                border: none;
+                padding: 9px 15px;
+                border-radius: 6px;
+                cursor: pointer;
+            }
+            .listing-card button:hover {
+                background-color: #70409A;
+            }
+
+            /*css for listing . html....for my love*/
+            .listing-container {
+                background-color: white;
+                padding: 25px;
+                border: 1px solid #E9DFF0;
+                border-radius: 10px;
+                margin: 20px 40px;
+            }
+            .listing-container h2 {
+                color: #542477;
+                margin-top: 0;
+            }
+            .listing-container p {
+                color: #30243D;
+                line-height: 1.6;
+            }
+            .listing-image {
+                display: block;
+                width: 300px;
+                height: 300px;
+                object-fit: contain;
+                background-color: #FAF7FC;
+                border-radius: 8px;
+                margin: 15px 0;
+            }
+            .listing-container button {
+                background-color: #542477;
+                color: white;
+                border: none;
+                padding: 10px 18px;
+                border-radius: 6px;
+                cursor: pointer;
+                margin: 8px 0;
+            }
+            .listing-container button:hover {
+                background-color: #70409A;
+            }
+            .listing-container input {
+                padding: 10px;
+                border: 1px solid #D9B7F8;
+                border-radius: 6px;
+                outline: none;
+            }
+            .listing-container input:focus {
+                border-color: #542477;
+            }
+            .listing-container a {
+                color: #70409A;
+                font-weight: 600;
+            }
+            .listing-container a:hover {
+                color: #542477;
+            }
+
+            /* css for login page...by love */
+            body > h2 {
+                color: #542477;
+                margin: 25px 40px;
+            }
+            .form-group {
+                margin: 15px 40px;
+            }
+            .form-control {
+                padding: 12px;
+                width: 300px;
+                border: 1px solid #D9B7F8;
+                border-radius: 6px;
+                font-size: 15px;
+                outline: none;
+            }
+            .form-control:focus {
+                border-color: #542477;
+            }
+            .btn-primary {
+                background-color: #542477;
+                color: white;
+                border: none;
+                padding: 10px 20px;
+                border-radius: 6px;
+                margin: 10px 40px;
+                cursor: pointer;
+            }
+            .btn-primary:hover {
+                background-color: #70409A;
+            }
+            body > a,
+            body > h2 ~ a {
+                color: #70409A;
+                font-weight: 600;
+            }
+
+            /* css for register page ....with love*/
+            form > div {
+                margin-bottom: 15px;
+            }
+            form .form-control {
+                background-color: white;
+            }
+            body > a:hover {
+                color: #542477;
+            }
+            /* css for create_listing page...loving youuu*/
+            h2 {
+                color: #542477;
+                margin-bottom: 20px;
+            }
+            form input,
+            form textarea {
+                padding: 12px;
+                border: 1px solid #D9B7F8;
+                border-radius: 6px;
+                font-family: Arial, sans-serif;
+                font-size: 14px;
+                outline: none;
+            }
+            form input:focus,
+            form textarea:focus {
+                border-color: #542477;
+            }
+            form input[type="text"],
+            form input[type="number"] {
+                width: 300px;
+            }
+            form textarea {
+                width: 300px;
+                height: 120px;
+                resize: vertical;
+            }
+            form button {
+                background-color: #542477;
+                color: white;
+                border: none;
+                padding: 10px 20px;
+                border-radius: 6px;
+                cursor: pointer;
+            }
+            form button:hover {
+                background-color: #70409A;
+            }
+
+            /* css for watchlist page...forever love*/
+            .listing-details a {
+                display: inline-block;
+                margin-top: 10px;
+                color: #70409A;
+                font-weight: 600;
+                text-decoration: none;
+            }
+            .listing-details a:hover {
+                color: #542477;
+                text-decoration: underline;
+            }
+            .listings-container > p {
+                background-color: white;
+                padding: 20px;
+                border: 1px solid #E9DFF0;
+                border-radius: 8px;
+                color: #30243D;
+            }
+            /*RESPONSIVE CSS FOR MOBILE DEVICES*/
+            @media screen and (max-width: 768px) {
+                /* Main heading */
+                h1 {
+                    padding: 20px;
+                    font-size: 24px;
+                }
+                /* Navigation bar */
+                .nav {
+                    flex-wrap: wrap;
+                    gap: 15px;
+                    padding: 15px 20px;
+                }
+                .nav-link {
+                    font-size: 14px;
+                }
+                /* Signed-in message */
+                body > div {
+                    padding: 12px 20px 0;
+                }
+                /* Listings and watchlist cards */
+                .listings-container {
+                    align-items: stretch;
+                }
+                .listing-card {
+                    flex-direction: column;
+                    padding: 15px;
+                    gap: 12px;
+                }
+                .listing-card img {
+                    width: 100%;
+                    max-width: 250px;
+                    height: 200px;
+                }
+                /* Individual listing page */
+                .listing-container {
+                    margin: 15px 20px;
+                    padding: 18px;
+                }
+                .listing-image {
+                    width: 100%;
+                    max-width: 300px;
+                    height: auto;
+                    max-height: 300px;
+                }
+                /* Login and register pages */
+                body > h2 {
+                    margin: 20px;
+                }
+                .form-group {
+                    margin: 15px 20px;
+                }
+                .form-control {
+                    width: 100%;
+                    max-width: 350px;
+                }
+                .btn-primary {
+                    margin: 10px 20px;
+                }
+                /* Create listing form */
+                form input[type="text"],
+                form input[type="number"],
+                form textarea {
+                    width: 100%;
+                    max-width: 350px;
+                }
+                form {
+                    padding-right: 20px;
+                }
+            }
+            /* Extra-small phones */
+            @media screen and (max-width: 400px) {
+                h1 {
+                    font-size: 21px;
+                    padding: 18px;
+                }
+                .nav {
+                    gap: 12px;
+                    padding: 12px 15px;
+                }
+                .nav-link {
+                    font-size: 13px;
+                }
+                .listing-container {
+                    margin: 12px;
+                    padding: 15px;
+                }
+                .listing-card {
+                    padding: 12px;
+                }
+            }
+        </style>
     </head>
     <body>
         <h1>Auctions</h1>
